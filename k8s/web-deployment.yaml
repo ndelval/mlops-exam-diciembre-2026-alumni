@@ -15,10 +15,10 @@ spec:
         app: mlops-exam-web
     spec:
       containers:
-      - name: mlops-exam-web
-        image: [placeholder]
-        ports:
-        - containerPort: [placeholder]
-        env:
-        - name: API_URL
-          value: http://mlops-api-service:5500/[placeholder]
+        - name: mlops-exam-web
+          image: [placeholder]
+          ports:
+            - containerPort: [placeholder]
+          env:
+            - name: API_URL
+              value: http://mlops-api-service:5500/predict

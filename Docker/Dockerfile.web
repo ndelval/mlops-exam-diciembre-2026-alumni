@@ -5,14 +5,14 @@ FROM python:3.11-slim
 WORKDIR /app
 RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/*
 # Copiar el archivo de requisitos e instalar las dependencias
-COPY requirements.txt .
+COPY ../src/requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 # Copiar el script de la aplicación web
-COPY [placeholder] .
+COPY ../src/app_web.py .
 
 # Exponer el puerto en el que se ejecutará la aplicación de Streamlit
 EXPOSE 8501
 
 # Comando para ejecutar la aplicación de Streamlit cuando se inicie el contenedor
-CMD ["streamlit", "run", [placeholder]]
+CMD ["streamlit", "run", "app_web.py"]

@@ -5,15 +5,15 @@ FROM python:3.11-slim
 WORKDIR /app
 RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/*
 # Copiar el archivo de requisitos e instalar las dependencias
-COPY requirements.txt .
+COPY ../src/requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 # Copiar los scripts de la aplicación y el modelo
-COPY app.py .
-COPY [placeholder] .
+COPY ../src/app.py .
+COPY ../src/model.pkl .
 
 # Exponer el puerto en el que se ejecutará la aplicación
 EXPOSE 5500
 
 # Comando para ejecutar la aplicación cuando se inicie el contenedor
-CMD ["python", [placeholder]]
+CMD ["python", "app.py"]

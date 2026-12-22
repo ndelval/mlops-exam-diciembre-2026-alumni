@@ -10,17 +10,17 @@ jobs:
       - name: Setup Python
         uses: actions/setup-python@v4
         with:
-          python-version: '3.11'
-      - id: 'auth'
+          python-version: "3.11"
+      - id: "auth"
         name: Authenticate to Google Cloud
-        uses: 'google-github-actions/auth@v3'
+        uses: "google-github-actions/auth@v3"
         with:
           credentials_json: [placeholder]
       - name: Set up gcloud CLI and kubectl
-        uses: 'google-github-actions/setup-gcloud@v3'
+        uses: "google-github-actions/setup-gcloud@v3"
         with:
-          version: 'latest'
-          install_components: 'gke-gcloud-auth-plugin'
+          version: "latest"
+          install_components: "gke-gcloud-auth-plugin"
 
       - name: Get GKE credentials
         env:
@@ -40,18 +40,18 @@ jobs:
       - name: Build API Docker Image
         id: build_api
         run: |
-          IMAGE_NAME="[placeholder]"
-          docker build -t [placeholder] -f Docker/Dockerfile src
+          IMAGE_NAME="mlops-exam-api"
+          docker build -t mlops-exam-api -f Docker/Dockerfile src
           echo "IMAGE_API=$IMAGE_NAME" >> $GITHUB_ENV
-        
+
       - name: Trivy Scan for API Image
         uses: aquasecurity/trivy-action@master
         with:
           image-ref: ${{ env.IMAGE_API }}
           ignore-unfixed: true
-          exit-code: '1'
-          severity: [placeholder]
-          format: 'template'
+          exit-code: "1"
+          severity: "CRITICAL, HIGH"
+          format: "template"
           template: |
             {{- range . -}}
               {{- if .Vulnerabilities }}
@@ -62,28 +62,28 @@ jobs:
               {{- end }}
               {{- end }}
             {{- end }}
-          
+
       - name: Push API Docker Image
         run: docker push [placeholder]
-        
+
       # ----------------------------------------------------------------------
       # 2. WEB: CONSTRUCCIÓN, ESCANEO Y PUSH
       # ----------------------------------------------------------------------
       - name: Build Web Docker Image
         id: build_web
         run: |
-          IMAGE_NAME=[placeholder]
+          IMAGE_NAME=mlops-exam-web
           docker build -t $IMAGE_NAME -f Docker/Dockerfile.web src
           echo "IMAGE_WEB=$IMAGE_NAME" >> $GITHUB_ENV
-          
+
       - name: Trivy Scan for Web Image
         uses: aquasecurity/trivy-action@master
         with:
           image-ref: ${{ env.IMAGE_WEB }}
           ignore-unfixed: true
-          exit-code: '1'
-          severity: [placeholder]
-          format: 'template'
+          exit-code: "1"
+          severity: "CRITICAL, HIGH"
+          format: "template"
           template: |
             {{- range . -}}
               {{- if .Vulnerabilities }}
@@ -97,7 +97,7 @@ jobs:
 
       - name: Push Web Docker Image
         run: docker push [placeholder]
-      
+
       - name: Deploy to GKE
         run: |
           kubectl apply -f k8s/[placeholder]
