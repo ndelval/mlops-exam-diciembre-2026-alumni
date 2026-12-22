@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: mlops-exam-api
-          image: gcr.io/icai2025-id/mlops-exam-api:latest
+          image: gcr.io/${{ vars.GCP_PROJECT_ID }}/mlops-exam-api:latest
           ports:
             - name: metrics
               containerPort: 5500
