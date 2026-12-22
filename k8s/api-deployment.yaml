@@ -15,9 +15,8 @@ spec:
         app: mlops-exam-api
     spec:
       containers:
-      - name: mlops-exam-api
-        image: [placeholder]
-        ports:
-        - name: metrics
-          containerPort: [placeholder] 
-
+        - name: mlops-exam-api
+          image: mlops-exam-api:latest
+          ports:
+            - name: metrics
+              containerPort: 5500
