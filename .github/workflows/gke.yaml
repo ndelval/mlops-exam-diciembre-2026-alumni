@@ -40,7 +40,7 @@ jobs:
         id: build_api
         run: |
           IMAGE_NAME="gcr.io/${{ vars.GCP_PROJECT_ID }}/mlops-exam-api:latest"
-          docker build -t $IMAGE_NAME -f Docker/Dockerfile 
+          docker build -t $IMAGE_NAME -f Docker/Dockerfile .
           echo "IMAGE_API=$IMAGE_NAME" >> $GITHUB_ENV
 
       - name: Trivy Scan for API Image
@@ -72,7 +72,7 @@ jobs:
         id: build_web
         run: |
           IMAGE_NAME="gcr.io/${{ vars.GCP_PROJECT_ID }}/mlops-exam-web:latest"
-          docker build -t $IMAGE_NAME -f Docker/Dockerfile.web 
+          docker build -t $IMAGE_NAME -f Docker/Dockerfile.web .
           echo "IMAGE_WEB=$IMAGE_NAME" >> $GITHUB_ENV
 
       - name: Trivy Scan for Web Image
