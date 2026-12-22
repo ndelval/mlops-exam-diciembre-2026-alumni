@@ -1,13 +1,13 @@
 services:
   mlops-api:
-    image: mlops-exam-api:latest
+    image: mlops-exam-api
     container_name: mlops-exam-api
     ports:
       - "5500:5500"
     restart: always
 
   mlops-web:
-    image: mlops-exam-web:latest
+    image: mlops-exam-web
     container_name: mlops-exam-web
     ports:
       - "8501:8501"
