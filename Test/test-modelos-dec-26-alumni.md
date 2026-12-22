@@ -91,7 +91,7 @@
 - C. `docker compose ps` para comprobar rápidamente el estado de los servicios y verificar si el contenedor salió con un código de error.
 - D. `docker compose restart --trace` para reanudar el contenedor fallido imprimiendo automáticamente las últimas líneas de salida estándar.
 
-**Respuesta: c**
+**Respuesta: a**
 
 **10. En KServe, ¿qué componentes o mecanismos intervienen en la gestión de tráfico y en el ciclo de vida de una petición de inferencia?**
 
